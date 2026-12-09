@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+<title>𝕏ℂ𝕆ℝ𝕋𝔼ℝ LensFX — Vinget</title>
+<style>
+:root{color-scheme:dark;--bg:#070a10;--panel:rgba(18,25,36,.72);--line:rgba(166,205,225,.15);--muted:#91a1b4;--green:#a4ff68;--blue:#55c7ff;--red:#ff4d68}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#102b31 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#101b3a 0,transparent 34%),var(--bg);color:#eaf4fb;font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:38px 38px}
+.app{width:min(1120px,100%);margin:auto;padding:20px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(164,255,104,.2),rgba(85,199,255,.17));border:1px solid #a4ff6850;box-shadow:0 0 28px #5eff7620;font-size:20px}.brand h1{font-size:clamp(16px,3vw,22px);margin:0;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;text-transform:uppercase}.status{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:11px;white-space:nowrap}.status i{display:inline-block;width:7px;height:7px;background:#627080;border-radius:50%;margin-right:7px}.status.live i{background:var(--green);box-shadow:0 0 10px var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:14px;align-items:start}.glass{background:linear-gradient(145deg,rgba(26,37,51,.82),rgba(10,15,24,.82));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 55px #0008,inset 0 1px #ffffff0d;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.viewer{padding:12px}.screen{position:relative;overflow:hidden;border-radius:16px;background:#020407;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid #ffffff12;transition:box-shadow .2s}.screen.alarm{box-shadow:inset 0 0 0 3px #ff334e,0 0 32px #ff334e70}.screen canvas{display:block;width:100%;height:100%;object-fit:contain}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#8da0b4;gap:10px}.placeholder strong{color:#dff5ff;font-size:16px}.placeholder .big{font-size:38px;filter:drop-shadow(0 0 18px #65e9ff66)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);color:#e9f4fb;padding:10px 12px;font:inherit;font-size:12px;cursor:pointer;transition:.18s}.btn:hover{border-color:#a4ff6870;background:#a4ff6810}.btn.primary{background:linear-gradient(110deg,#a4ff6824,#55c7ff20);border-color:#a4ff6870;color:#dffff0}.btn:disabled{opacity:.35;cursor:not-allowed}.panel{padding:16px}.panel h2,.gallery h2{font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin:0 0 13px;color:#cde2ee}.filter-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filter{padding:11px 9px;text-align:left;min-height:62px}.filter b{display:block;font-size:12px}.filter span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.filter.active{border-color:#a4ff68a6;background:linear-gradient(135deg,#a4ff681b,#55c7ff12);box-shadow:inset 0 0 18px #a4ff6809}.control{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}.control-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.control label,.control-head label{color:#d9e8f0;font-size:12px}.value{color:var(--green);font-variant-numeric:tabular-nums;font-size:12px}input[type=range]{width:100%;accent-color:var(--green)}.switchrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.switch{appearance:none;width:42px;height:24px;border-radius:30px;background:#34404d;border:1px solid #657181;position:relative;cursor:pointer;transition:.2s}.switch:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#c5d0d9;transition:.2s}.switch:checked{background:#5b9e53;border-color:#a4ff68}.switch:checked:before{transform:translateX(18px);background:#efffe7}.meter{height:9px;border-radius:20px;background:#26313e;overflow:hidden;margin:10px 0 5px}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a4ff68,#f6df5b,#ff4964);border-radius:20px;transition:width .12s}.hint{color:var(--muted);font-size:10px}.gallery{margin-top:14px;padding:16px}.gallery-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}.shot{border:1px solid var(--line);border-radius:13px;padding:7px;background:#080e17;min-width:0}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#020407}.shot small{display:block;color:var(--muted);font-size:10px;margin:6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shot-actions{display:flex;gap:6px}.shot-actions .btn{flex:1;padding:7px 5px;font-size:10px}.empty{color:var(--muted);font-size:12px;padding:16px 0}.foot{text-align:center;color:#607183;font-size:10px;letter-spacing:.08em;margin-top:18px}.notice{font-size:11px;color:var(--muted);margin:10px 2px 0}.hidden{display:none!important}
+@media(max-width:760px){.app{padding:14px 10px 30px}.layout{grid-template-columns:1fr}.top{align-items:flex-start}.screen{aspect-ratio:4/3}.panel{padding:14px}.filter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.app{padding-inline:8px}.brand{gap:8px}.mark{width:36px;height:36px}.status{font-size:9px;padding:6px 8px}.toolbar .btn{flex:1 1 calc(50% - 8px);padding:10px 7px;font-size:11px}.filter{padding:9px 7px}.filter b{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+  <div class="brand"><div class="mark">𝕏</div><div><h1>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 LensFX</h1><small>Vinget · Visual Intelligence Unit</small></div></div>
+  <div class="status" id="status"><i></i><span>КАМЕРА ОТКЛЮЧЕНА</span></div>
+</header>
+<div class="layout">
+  <section class="glass viewer">
+    <div class="screen" id="screen">
+      <canvas id="output" width="960" height="600"></canvas>
+      <div class="placeholder" id="placeholder"><div class="big">◉</div><strong>Оптический модуль ожидает подключения</strong><span>Запустите камеру, чтобы активировать LensFX</span></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="start">▶ Запустить камеру</button>
+      <button class="btn" id="switch" disabled>🔄 Сменить камеру</button>
+      <button class="btn" id="mirror" disabled>🪞 Отзеркалить: выкл.</button>
+      <button class="btn" id="photo" disabled>📸 Сделать фото (.png)</button>
+    </div>
+    <p class="notice">Камера обрабатывается только в этом браузере. Для доступа используйте HTTPS или localhost; снимки сохраняются только по вашему действию.</p>
+  </section>
+  <aside class="glass panel">
+    <h2>Спектральные режимы</h2>
+    <div class="filter-list" id="filters">
+      <button class="btn filter active" data-filter="matrix"><b>🟢 Матрица</b><span>ASCII-поток</span></button>
+      <button class="btn filter" data-filter="thermal"><b>🔥 Тепловизор</b><span>Thermal spectrum</span></button>
+      <button class="btn filter" data-filter="night"><b>🌙 Ночное видение</b><span>Night vision</span></button>
+      <button class="btn filter" data-filter="vhs"><b>📼 Ретро VHS 1996</b><span>Analog signal</span></button>
+      <button class="btn filter" data-filter="pixel"><b>👾 Кибер-пиксели</b><span>Pixel art</span></button>
+      <button class="btn filter" data-filter="original"><b>🪞 Оригинал</b><span>Clean feed</span></button>
+    </div>
+    <div class="control" id="pixelControl">
+      <div class="control-head"><label for="pixelSize">Размер пикселя</label><span class="value" id="pixelValue">12 px</span></div>
+      <input id="pixelSize" type="range" min="4" max="32" value="12">
+    </div>
+    <div class="control">
+      <div class="switchrow"><label for="motion">👁️ Охранный детектор движения</label><input class="switch" id="motion" type="checkbox"></div>
+      <div class="meter"><i id="activityBar"></i></div>
+      <div class="control-head"><span class="hint">АКТИВНОСТЬ ДВИЖЕНИЯ</span><span class="value" id="activity">0%</span></div>
+      <div class="control-head"><label for="sensitivity">Чувствительность тревоги</label><span class="value" id="sensitivityValue">22%</span></div>
+      <input id="sensitivity" type="range" min="5" max="80" value="22">
+      <div class="switchrow" style="margin-top:12px"><label for="sound">Звуковой сигнал</label><input class="switch" id="sound" type="checkbox" checked></div>
+      <p class="hint">При превышении порога кадр автоматически попадёт в галерею. Детектор сравнивает последовательные кадры.</p>
+    </div>
+  </aside>
+</div>
+<section class="glass gallery">
+  <div class="gallery-top"><h2>Перехваченные кадры</h2><span class="value" id="shotCount">0 / 30</span></div>
+  <div id="gallery" class="gallery-grid"><div class="empty" id="empty">Пока нет обнаруженных событий. Включите охранный детектор.</div></div>
+</section>
+<div class="foot">VINGET // LENSFX LOCAL OPTICAL SYSTEM · NO CLOUD · NO TRACKING</div>
+</main>
+<video id="video" autoplay playsinline muted class="hidden"></video>
+<canvas id="work" width="320" height="200" class="hidden"></canvas>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const video=$('video'),canvas=$('output'),ctx=canvas.getContext('2d',{alpha:false}),work=$('work'),wctx=work.getContext('2d',{willReadFrequently:true});
+let stream=null,raf=0,filter='matrix',facing='user',mirrored=false,active=false,previous=null,lastAlarm=0,shots=[],audioCtx=null,noiseSeed=1;
+const chars='@%#*+=-:. ';
+const status=(on,msg)=>{$('status').classList.toggle('live',on);$('status').querySelector('span').textContent=msg};
+function setCanvasSize(){const vw=video.videoWidth||960,vh=video.videoHeight||600;const scale=Math.min(1,960/vw,600/vh);canvas.width=Math.max(320,Math.round(vw*scale));canvas.height=Math.max(200,Math.round(vh*scale));}
+async function startCamera(){
+  if(!navigator.mediaDevices?.getUserMedia){alert('Браузер не поддерживает getUserMedia. Откройте страницу через HTTPS или localhost.');return}
+  try{
+    if(stream)stopCamera();
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:800},frameRate:{ideal:60,max:60}},audio:false});
+    video.srcObject=stream;await video.play();setCanvasSize();active=true;previous=null;
+    $('placeholder').classList.add('hidden');$('start').textContent='■ Остановить камеру';['switch','mirror','photo'].forEach(id=>$(id).disabled=false);
+    status(true,'ОПТИЧЕСКИЙ МОДУЛЬ АКТИВЕН');cancelAnimationFrame(raf);loop();
+  }catch(e){status(false,'КАМЕРА НЕДОСТУПНА');alert('Не удалось запустить камеру: '+(e.message||e))}
+}
+function stopCamera(){active=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('start').textContent='▶ Запустить камеру';['switch','mirror','photo'].forEach(id=>$(id).disabled=true);$('placeholder').classList.remove('hidden');status(false,'КАМЕРА ОТКЛЮЧЕНА');previous=null}
+$('start').onclick=()=>active?stopCamera():startCamera();
+$('switch').onclick=async()=>{facing=facing==='user'?'environment':'user';if(active)await startCamera()};
+$('mirror').onclick=()=>{mirrored=!mirrored;$('mirror').textContent='🪞 Отзеркалить: '+(mirrored?'вкл.':'выкл.')};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));$('pixelControl').classList.toggle('hidden',filter!=='pixel')});
+$('pixelSize').oninput=e=>$('pixelValue').textContent=e.target.value+' px';
+$('sensitivity').oninput=e=>$('sensitivityValue').textContent=e.target.value+'%';
+$('motion').onchange=()=>{previous=null;if(!$('motion').checked){$('activity').textContent='0%';$('activityBar').style.width='0%';$('screen').classList.remove('alarm')}};
+function stamp(c,w,h,text,color='#b9ff91'){c.save();c.font='12px monospace';c.fillStyle=color;c.shadowColor=color;c.shadowBlur=8;c.fillText(text,12,h-15);c.restore()}
+function drawFrame(){
+ const W=canvas.width,H=canvas.height;
+ wctx.save();wctx.translate(mirrored?work.width:0,0);wctx.scale(mirrored?-1:1,1);wctx.drawImage(video,0,0,work.width,work.height);wctx.restore();
+ const image=wctx.getImageData(0,0,work.width,work.height),d=image.data;
+ if(filter==='original'){ctx.drawImage(work,0,0,W,H)}
+ else if(filter==='matrix'){
+  ctx.fillStyle='#010704';ctx.fillRect(0,0,W,H);const cell=10,sx=work.width/Math.max(1,Math.floor(W/10)),sy=work.height/Math.max(1,Math.floor(H/10));ctx.font='10px monospace';ctx.textBaseline='top';
+  for(let y=0;y<work.height;y+=sy)for(let x=0;x<work.width;x+=sx){let i=(Math.floor(y)*work.width+Math.floor(x))*4,lum=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;let ch=chars[Math.min(chars.length-1,Math.floor(lum*(chars.length-1)))];ctx.fillStyle=`rgb(0 ${Math.floor(70+lum*185)} ${Math.floor(35+lum*90)})`;ctx.fillText(ch,x/work.width*W,y/work.height*H)}
+ }
+ else if(filter==='thermal'){
+  for(let i=0;i<d.length;i+=4){let l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255,t=l*4,r=0,g=0,b=0;if(t<1){b=35+t*170;g=t*20}else if(t<2){b=205-(t-1)*95;r=(t-1)*135;g=0}else if(t<3){r=135+(t-2)*120;g=(t-2)*45;b=110-(t-2)*110}else{r=255;g=165+(t-3)*90;b=(t-3)*255}d[i]=r;d[i+1]=g;d[i+2]=b}
+  wctx.putImageData(image,0,0);ctx.drawImage(work,0,0,W,H);
+ }
+ else if(filter==='night'){
+  for(let i=0;i<d.length;i+=4){let l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114);let n=(Math.random()-.5)*17;let v=Math.min(255,Math.max(0,l*1.65+n));d[i]=v*.22;d[i+1]=Math.min(255,v*1.12);d[i+2]=v*.3}
+  wctx.putImageData(image,0,0);ctx.drawImage(work,0,0,W,H);let grad=ctx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.75);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#001900bb');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);stamp(ctx,W,H,'NV // GAIN +65  ·  '+new Date().toLocaleTimeString(),'#b8ff8a');
+ }
+ else if(filter==='vhs'){
+  ctx.drawImage(work,0,0,W,H);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.23;ctx.drawImage(work,3,0,W,H);ctx.globalCompositeOperation='screen';ctx.globalAlpha=.2;ctx.drawImage(work,-3,0,W,H);ctx.restore();
+  ctx.fillStyle='#06101b';for(let y=2;y<H;y+=4){ctx.fillRect(0,y,W,1)}
+  let y=(Date.now()/13|0)%H;ctx.fillStyle='#b9eaff12';ctx.fillRect(0,y,W,3);stamp(ctx,W,H,'REC ● '+new Date().toLocaleString(),'#ffb1b8');
+ }
+ else if(filter==='pixel'){
+  const size=+$('pixelSize').value;const sw=Math.max(1,Math.ceil(W/size)),sh=Math.max(1,Math.ceil(H/size));ctx.imageSmoothingEnabled=false;ctx.drawImage(work,0,0,sw,sh);ctx.drawImage(canvas,0,0,sw,sh,0,0,W,H);ctx.imageSmoothingEnabled=true;
+  ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle='#5affed';for(let x=0;x<W;x+=size){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=size){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();
+ }
+ if(filter==='matrix')stamp(ctx,W,H,'VINGET // MATRIX STREAM','#70ff91');
+}
+function motionCheck(){
+ if(!$('motion').checked)return;
+ const sw=80,sh=50;wctx.drawImage(video,0,0,sw,sh);const data=wctx.getImageData(0,0,sw,sh).data;let gray=new Uint8Array(sw*sh);
+ for(let i=0,p=0;i<data.length;i+=4,p++)gray[p]=(data[i]*.299+data[i+1]*.587+data[i+2]*.114)|0;
+ if(previous){let changed=0;for(let i=0;i<gray.length;i++)if(Math.abs(gray[i]-previous[i])>26)changed++;let score=Math.min(100,Math.round(changed/gray.length*100*2.3));$('activity').textContent=score+'%';$('activityBar').style.width=score+'%';
+ const threshold=+$('sensitivity').value;if(score>=threshold&&Date.now()-lastAlarm>2600){lastAlarm=Date.now();triggerAlarm();}}
+ previous=gray;
+}
+function triggerAlarm(){
+ $('screen').classList.add('alarm');setTimeout(()=>$('screen').classList.remove('alarm'),900);
+ if($('sound').checked){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(880,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(520,audioCtx.currentTime+.18);gain.gain.setValueAtTime(.12,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.24);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.25)}catch(e){}}
+ capture(true);
+}
+function loop(){if(!active)return;try{drawFrame();motionCheck()}catch(e){console.error(e)}raf=requestAnimationFrame(loop)}
+function addShot(data,automatic=false){
+ if(shots.length>=30)shots.shift();const item={data,time:new Date(),automatic};shots.unshift(item);renderGallery();
+}
+function capture(automatic=false){
+ if(!active)return;
+ const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;const c=out.getContext('2d');c.drawImage(canvas,0,0);
+ c.save();c.font='bold 17px system-ui';c.textAlign='right';c.fillStyle='#b8ff88';c.shadowColor='#69ff8b';c.shadowBlur=12;c.fillText('𝕏ℂ𝕆ℝ𝕋𝔼ℝ LensFX',out.width-16,out.height-18);c.restore();
+ const url=out.toDataURL('image/png');if(automatic)addShot(url,true);else{const a=document.createElement('a');a.href=url;a.download='Vinget-LensFX-'+Date.now()+'.png';a.click()}
+}
+$('photo').onclick=()=>capture(false);
+function renderGallery(){
+ const g=$('gallery');g.innerHTML='';$('shotCount').textContent=shots.length+' / 30';
+ if(!shots.length){g.innerHTML='<div class="empty">Пока нет обнаруженных событий. Включите охранный детектор.</div>';return}
+ shots.forEach((s,i)=>{const card=document.createElement('div');card.className='shot';const img=document.createElement('img');img.src=s.data;img.alt='Сохранённый кадр';const small=document.createElement('small');small.textContent=(s.automatic?'⚠ ДВИЖЕНИЕ · ':'📷 ') + s.time.toLocaleString();const actions=document.createElement('div');actions.className='shot-actions';const dl=document.createElement('button');dl.className='btn';dl.textContent='↓ Скачать';dl.onclick=()=>{const a=document.createElement('a');a.href=s.data;a.download='Vinget-intruder-'+s.time.getTime()+'.png';a.click()};const del=document.createElement('button');del.className='btn';del.textContent='✕';del.title='Удалить';del.onclick=()=>{shots.splice(i,1);renderGallery()};actions.append(dl,del);card.append(img,small,actions);g.append(card)})
+}
+window.addEventListener('beforeunload',stopCamera);
+})();
+</script>
+</body>
+</html>
